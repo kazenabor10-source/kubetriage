@@ -1,0 +1,259 @@
+{
+  "objects": {
+    "Ingress": [
+      {
+        "kind": "Ingress",
+        "metadata": {
+          "name": "shop",
+          "namespace": "shop"
+        },
+        "spec": {
+          "rules": [
+            {
+              "http": {
+                "paths": [
+                  {
+                    "backend": {
+                      "service": {
+                        "name": "checkout",
+                        "port": {
+                          "number": 80
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "Node": [
+      {
+        "kind": "Node",
+        "metadata": {
+          "labels": {},
+          "name": "ip-10-0-1-10"
+        },
+        "spec": {},
+        "status": {
+          "allocatable": {
+            "cpu": "1930m",
+            "memory": "7Gi",
+            "pods": "50"
+          },
+          "conditions": [
+            {
+              "reason": "Test",
+              "status": "True",
+              "type": "Ready"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "Node",
+        "metadata": {
+          "labels": {},
+          "name": "ip-10-0-2-20"
+        },
+        "spec": {},
+        "status": {
+          "allocatable": {
+            "cpu": "1930m",
+            "memory": "7Gi",
+            "pods": "50"
+          },
+          "conditions": [
+            {
+              "reason": "Test",
+              "status": "True",
+              "type": "Ready"
+            }
+          ]
+        }
+      }
+    ],
+    "Pod": [
+      {
+        "kind": "Pod",
+        "metadata": {
+          "labels": {
+            "app": "checkout"
+          },
+          "name": "checkout-7c9d-k2x",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "name": "rs-checkout",
+              "uid": "rs-checkout"
+            }
+          ]
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "resources": {
+                "limits": {
+                  "memory": "256Mi"
+                },
+                "requests": {
+                  "cpu": "500m",
+                  "memory": "256Mi"
+                }
+              }
+            }
+          ],
+          "nodeName": "ip-10-0-1-10"
+        },
+        "status": {
+          "conditions": [
+            {
+              "status": "False",
+              "type": "Ready"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "image": "example.test/app:1",
+              "lastState": {
+                "terminated": {
+                  "exitCode": 137,
+                  "reason": "OOMKilled"
+                }
+              },
+              "name": "app",
+              "ready": false,
+              "restartCount": 4,
+              "state": {
+                "waiting": {
+                  "reason": "CrashLoopBackOff"
+                }
+              }
+            }
+          ],
+          "phase": "Running"
+        }
+      },
+      {
+        "kind": "Pod",
+        "metadata": {
+          "labels": {
+            "app": "checkout"
+          },
+          "name": "checkout-7c9d-p8q",
+          "namespace": "shop",
+          "ownerReferences": [
+            {
+              "name": "rs-checkout",
+              "uid": "rs-checkout"
+            }
+          ]
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "resources": {
+                "limits": {
+                  "memory": "256Mi"
+                },
+                "requests": {
+                  "cpu": "500m",
+                  "memory": "256Mi"
+                }
+              }
+            }
+          ],
+          "nodeName": "ip-10-0-2-20"
+        },
+        "status": {
+          "conditions": [
+            {
+              "status": "False",
+              "type": "Ready"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "image": "example.test/app:1",
+              "lastState": {
+                "terminated": {
+                  "exitCode": 137,
+                  "reason": "OOMKilled"
+                }
+              },
+              "name": "app",
+              "ready": false,
+              "restartCount": 4,
+              "state": {
+                "waiting": {
+                  "reason": "CrashLoopBackOff"
+                }
+              }
+            }
+          ],
+          "phase": "Running"
+        }
+      },
+      {
+        "kind": "Pod",
+        "metadata": {
+          "labels": {},
+          "name": "reports-0",
+          "namespace": "shop"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "resources": {
+                "limits": {
+                  "memory": "16Gi"
+                },
+                "requests": {
+                  "cpu": "500m",
+                  "memory": "16Gi"
+                }
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "message": "0/2 nodes are available: 2 Insufficient memory.",
+              "status": "False",
+              "type": "PodScheduled"
+            }
+          ],
+          "phase": "Pending"
+        }
+      }
+    ],
+    "Service": [
+      {
+        "kind": "Service",
+        "metadata": {
+          "name": "checkout",
+          "namespace": "shop"
+        },
+        "spec": {
+          "ports": [
+            {
+              "port": 80,
+              "targetPort": 8080
+            }
+          ],
+          "selector": {
+            "app": "checkout"
+          }
+        }
+      }
+    ]
+  },
+  "taken_at": "2026-01-15T12:00:00+00:00",
+  "unavailable": {}
+}
